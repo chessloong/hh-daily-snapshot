@@ -1,0 +1,49 @@
+name: daily-total-snapshot
+
+# 每天两次（UTC 02:10 / 14:10 → 北京时间 10:10 / 22:10），
+# 双时间点是为了容忍单次失败；同一数据日重复采到只会 seen_count +1，不会重复入库。
+on:
+  schedule:
+    - cron: "10 2,14 * * *"
+  workflow_dispatch: {}   # 支持网页/API 手动触发，便于首次验证
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-total-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch snapshot
+        run: python tools/gh_snapshot.py
+
+      - name: Commit
+        run: |
+          git config user.name "hh-snapshot-bot"
+          git config user.email "hh-snapshot-bot@users.noreply.github.com"
+          git add snapshots
+          if git diff --staged --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "snapshot: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - name: Show latest
+        if: always()
+        run: |
+          echo "--- latest.json ---"
+          cat snapshots/latest.json 2>/dev/null || echo "(missing)"
