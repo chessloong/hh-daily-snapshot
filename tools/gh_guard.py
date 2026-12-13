@@ -2,7 +2,7 @@
 """双数据值守：检查云端采集是否还在正常出货。
 
 三件事：
-  1. 阿里云 OSS 的 snap/ 目录里，最新快照是不是 3 小时内写的
+  1. 阿里云 OSS 的 snap/ 目录里，最新快照是不是 5 小时内写的（采集 4 小时一轮）
   2. 云端最新 JSON 里，官网和月捐两个源是不是都 ok
   3. 本仓库自己的 snapshots 有没有断更超过 30 小时
 
@@ -34,7 +34,7 @@ CST = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parent.parent
 SNAP_DIR = ROOT / "snapshots"
 
-MAX_OSS_AGE_H = 3        # 云端快照最大允许陈旧 3 小时
+MAX_OSS_AGE_H = 5        # 云端快照最大允许陈旧 5 小时（采集 4 小时一轮，留 1 小时余量）
 MAX_LOCAL_AGE_H = 30     # 本仓库快照最大允许陈旧 30 小时
 TIMEOUT = 25
 ISSUE_LABEL = "guard"
