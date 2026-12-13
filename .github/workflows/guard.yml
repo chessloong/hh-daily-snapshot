@@ -1,0 +1,36 @@
+name: guard
+
+# 值守：检查云端采集是否还在出货，出问题就在本仓库开 issue。
+# 每 6 小时一次。GitHub 的 schedule 会漂移，所以不追求准时，
+# 只要求"每天至少跑到一次"——发现断更晚几小时也能接受。
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run guard
+        env:
+          OSS_AK: ${{ secrets.OSS_READ_AK }}
+          OSS_SK: ${{ secrets.OSS_READ_SK }}
+          OSS_BUCKET: hhlist-snap
+          OSS_ENDPOINT: oss-cn-hangzhou.aliyuncs.com
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python tools/gh_guard.py
