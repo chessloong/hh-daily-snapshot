@@ -1,17 +1,17 @@
 {
-  "captured_at": "2026-12-24T03:55:58+08:00",
+  "captured_at": "2026-12-24T16:46:30+08:00",
   "official": {
     "ok": true,
     "data_date": "2026-12-22",
-    "year_amount": 726795999.52,
+    "year_amount": 726794324.82,
     "over_amount": 2183775789.69,
-    "status": "new"
+    "status": "update"
   },
   "monthly": {
     "ok": true,
     "data_date": "2026-12-24",
-    "cum_amount": 1299300214.53,
-    "cum_count": 20579558,
-    "status": "new"
+    "cum_amount": 1299938466.55,
+    "cum_count": 20589853,
+    "status": "update"
   }
 }
