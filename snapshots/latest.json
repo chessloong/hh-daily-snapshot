@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-31T17:20:24+08:00",
+  "captured_at": "2027-01-01T04:54:36+08:00",
   "official": {
     "ok": true,
     "data_date": "2026-12-28",
@@ -9,9 +9,9 @@
   },
   "monthly": {
     "ok": true,
-    "data_date": "2026-12-31",
-    "cum_amount": 1303907614.27,
-    "cum_count": 20657928,
-    "status": "update"
+    "data_date": "2027-01-01",
+    "cum_amount": 1303909268.27,
+    "cum_count": 20657949,
+    "status": "new"
   }
 }
